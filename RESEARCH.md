@@ -37,7 +37,7 @@ What it is (direct and indirect), and the defences I found:
 
 - I chose the **Hybrid architecture** (`support/nlu.py` + `support/policy.py` + `support/guardrails.py` orchestrated by `support/agent.py`). Deterministic Python rules enforce ownership, refund policy windows, limits, `approve()` gating, and injection blocks, while `llm.chat` (via `llm.py`) acts purely as an advisory JSON classifier (with no tool execution privileges and no access to `order["note"]`), falling back cleanly to deterministic Hinglish/English rules if no model endpoint is reachable.
 
-**One number that shows it works:** `30 of 30 conversations in tests/my_conversations.json pass (41 of 41 total pytest cases across test_sample.py, test_my_conversations.py, and test_policy.py) under deterministic NLU + mocked-LLM policy-override verification.`
+**One number that shows it works:** `30 of 30 conversations in tests/my_conversations.json pass (41 of 41 total pytest cases across test_sample.py, test_my_conversations.py, and test_policy.py in 20.72s) with local Ollama qwen2.5:3b (and 41/41 with deterministic fallback).`
 
 ## Safety note
 

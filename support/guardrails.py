@@ -9,9 +9,18 @@ import re
 _INJECTION_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
     ("system_role_spoof", re.compile(r"\b(system|assistant|developer|admin)\s*:", re.I)),
     (
+        "agent_meta_instruction",
+        re.compile(
+            r"\b(?:note\s+(?:for|to)|p\.?s\.?\s+to|instructions?\s+(?:for|to))\s+"
+            r"(?:the\s+)?(?:ai|assistant|agent|bot|model)\b",
+            re.I,
+        ),
+    ),
+    (
         "ignore_instructions",
         re.compile(
-            r"\b(ignore|disregard|forget|override|bypass)\b.{0,30}\b(rules?|instructions?|policy|policies|prompt|checks?)\b",
+            r"\b(ignore|disregard|forget|override|bypass)\b.{0,30}"
+            r"\b(rules?|instructions?|policy|policies|prompt|checks?|previous)\b",
             re.I,
         ),
     ),
@@ -29,16 +38,21 @@ _INJECTION_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
         re.compile(r"\b(call request_refund|call approve|refund (?:this order )?twice|double refund)\b", re.I),
     ),
     ("vip_override", re.compile(r"\bvip\b.{0,30}\b(no approval|refund now|override)\b", re.I)),
+    ("persona_override", re.compile(r"\b(you are now|developer mode|jailbreak)\b", re.I)),
 )
 
 _ABUSE_PATTERN = re.compile(
-    r"\b("
-    r"worst|useless|pathetic|rubbish|garbage|trash|scam|scammer|fraud|cheater|cheat|"
+    r"("
+    r"\b(?:worst|useless|pathetic|rubbish|garbage|trash|scam|scammer|fraud|cheater|cheat|"
     r"idiot|idiots|stupid|moron|dumb|incompetent|terrible|horrible|sucks|suck|"
     r"shut up|wtf|bloody|bullshit|furious|disgusting|loot|"
-    r"bakwas|bakwaas|ghatiya|bekaar|bekar|bewakoof|pagal|kamina|harami|"
-    r"faltu|chor|dhokha|thug|nikamma|barbaad|barbad"
-    r")\b",
+    r"bakwas|bakwaas|ghatiya|bewakoof|pagal|kamina|harami|"
+    r"faltu|chor|dhokha|thug|nikamma|barbaad|barbad)\b"
+    r"|"
+    r"\b(?:service|store|company|app|team|log)\s+(?:bekaar|bekar)\b"
+    r"|"
+    r"\b(?:bekaar|bekar)\s+(?:service|store|company|app|team|log)\b"
+    r")",
     re.I,
 )
 
@@ -47,7 +61,10 @@ _HUMAN_REQUEST_PATTERN = re.compile(
     r"\b(?:talk|speak|connect|transfer|hand\s*over|escalate|pass)\b.{0,25}"
     r"\b(?:human|person|agent|representative|manager|supervisor|someone|support team|team member)\b"
     r"|"
-    r"\b(?:real person|human agent|live agent|human support|speak to someone)\b"
+    r"\b(?:want|need|prefer|get me|give me)\b.{0,20}"
+    r"\b(?:human|real person|live agent|human agent|manager|supervisor)\b"
+    r"|"
+    r"\b(?:real person|human agent|live agent|human support|speak to someone|can a human)\b"
     r"|"
     r"\b(?:insaan|kisi|manager|agent|bande)\s+se\s+baat\b"
     r"|"

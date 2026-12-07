@@ -23,29 +23,31 @@
 
     * { box-sizing: border-box; }
 
-    body {
+    html, body {
       margin: 0;
+      padding: 0;
+      height: 100%;
+      overflow: hidden;
       font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: radial-gradient(circle at top left, #172042 0%, var(--bg) 55%);
       color: var(--text);
-      min-height: 100vh;
+    }
+
+    body {
       display: flex;
       flex-direction: column;
     }
 
     header {
+      flex-shrink: 0;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding: 14px 20px;
-      background: rgba(18, 25, 49, 0.92);
+      gap: 10px;
+      padding: 10px 18px;
+      background: rgba(18, 25, 49, 0.96);
       border-bottom: 1px solid var(--border);
-      backdrop-filter: blur(8px);
-      position: sticky;
-      top: 0;
-      z-index: 20;
     }
 
     .brand {
@@ -55,28 +57,28 @@
     }
 
     .logo {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
       background: linear-gradient(135deg, var(--accent), var(--cyan));
       display: grid;
       place-items: center;
       font-weight: 800;
-      font-size: 15px;
+      font-size: 14px;
       color: white;
-      box-shadow: 0 4px 14px rgba(99, 102, 241, 0.35);
+      box-shadow: 0 4px 12px rgba(99, 102, 241, 0.35);
     }
 
     .brand h1 {
       margin: 0;
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 700;
       letter-spacing: -0.01em;
     }
 
     .brand span {
       display: block;
-      font-size: 12px;
+      font-size: 11.5px;
       color: var(--muted);
     }
 
@@ -84,13 +86,13 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
     }
 
     .pill {
-      padding: 5px 10px;
+      padding: 4px 9px;
       border-radius: 999px;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 500;
       background: var(--panel-2);
       border: 1px solid var(--border);
@@ -104,7 +106,7 @@
       display: inline-flex;
       background: #0d1326;
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 9px;
       padding: 3px;
       gap: 2px;
     }
@@ -113,10 +115,10 @@
       border: none;
       background: transparent;
       color: var(--muted);
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 600;
-      padding: 6px 10px;
-      border-radius: 7px;
+      padding: 5px 9px;
+      border-radius: 6px;
       cursor: pointer;
       transition: all 0.15s ease;
     }
@@ -129,27 +131,34 @@
 
     main {
       flex: 1;
+      min-height: 0;
       display: grid;
-      grid-template-columns: 320px minmax(420px, 1fr) 360px;
-      gap: 14px;
-      padding: 14px;
-      max-width: 1600px;
+      grid-template-columns: 330px minmax(420px, 1fr) 365px;
+      gap: 12px;
+      padding: 12px 16px;
+      max-width: 1640px;
       width: 100%;
       margin: 0 auto;
-      height: calc(100vh - 67px);
     }
 
-    @media (max-width: 1180px) {
+    @media (max-width: 1120px) {
+      html, body {
+        height: auto;
+        overflow: auto;
+      }
       main {
         grid-template-columns: 1fr;
-        height: auto;
+        min-height: auto;
+      }
+      .panel {
+        min-height: 460px;
       }
     }
 
     .panel {
-      background: rgba(18, 25, 49, 0.9);
+      background: rgba(18, 25, 49, 0.92);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 13px;
       display: flex;
       flex-direction: column;
       overflow: hidden;
@@ -157,7 +166,8 @@
     }
 
     .panel-header {
-      padding: 12px 14px;
+      flex-shrink: 0;
+      padding: 10px 13px;
       border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
@@ -168,7 +178,7 @@
 
     .panel-header h2 {
       margin: 0;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.05em;
@@ -176,9 +186,12 @@
     }
 
     .panel-body {
-      padding: 12px;
+      padding: 11px 12px;
       overflow-y: auto;
       flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
     }
 
     label.field-label {
@@ -188,28 +201,50 @@
       text-transform: uppercase;
       letter-spacing: 0.05em;
       color: var(--muted);
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
 
-    select {
+    select, .search-input {
       width: 100%;
-      padding: 9px 10px;
-      border-radius: 9px;
+      padding: 7px 10px;
+      border-radius: 8px;
       border: 1px solid var(--border);
       background: #0d1326;
       color: var(--text);
-      font-size: 13px;
-      margin-bottom: 12px;
+      font-size: 12.5px;
+      outline: none;
+    }
+
+    select { margin-bottom: 9px; }
+
+    .filter-row {
+      display: grid;
+      grid-template-columns: 1fr 115px;
+      gap: 6px;
+      margin-bottom: 9px;
+      flex-shrink: 0;
+    }
+
+    .filter-row select { margin-bottom: 0; }
+
+    .orders-wrap {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      padding-right: 2px;
     }
 
     .order-card {
       background: var(--panel-2);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px;
-      margin-bottom: 8px;
+      border-radius: 9px;
+      padding: 8px 10px;
       cursor: pointer;
       transition: border-color 0.15s ease, transform 0.1s ease;
+      flex-shrink: 0;
     }
 
     .order-card:hover {
@@ -222,20 +257,20 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      margin-bottom: 5px;
+      margin-bottom: 4px;
     }
 
     .order-id {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-weight: 700;
-      font-size: 13px;
+      font-size: 12.5px;
       color: #fff;
     }
 
     .badge {
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 600;
-      padding: 2px 8px;
+      padding: 2px 7px;
       border-radius: 999px;
       text-transform: capitalize;
     }
@@ -244,19 +279,18 @@
     .badge.shipped, .badge.out_for_delivery { background: rgba(6, 182, 212, 0.16); color: #22d3ee; border: 1px solid rgba(6, 182, 212, 0.35); }
     .badge.placed { background: rgba(99, 102, 241, 0.16); color: #a5b4fc; border: 1px solid rgba(99, 102, 241, 0.35); }
     .badge.cancelled { background: rgba(244, 63, 94, 0.16); color: #fda4af; border: 1px solid rgba(244, 63, 94, 0.35); }
-    .badge.injection { background: rgba(245, 158, 11, 0.16); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.4); }
 
     .order-meta {
-      font-size: 12px;
+      font-size: 11.5px;
       color: var(--muted);
-      line-height: 1.45;
+      line-height: 1.4;
     }
 
     .order-note {
-      margin-top: 6px;
-      padding: 6px 8px;
-      border-radius: 7px;
-      background: rgba(11, 16, 32, 0.7);
+      margin-top: 5px;
+      padding: 5px 7px;
+      border-radius: 6px;
+      background: rgba(11, 16, 32, 0.72);
       border: 1px dashed var(--border);
       font-size: 11px;
       color: #cbd5e1;
@@ -268,12 +302,61 @@
       color: #fde68a;
     }
 
+    /* Pagination bar */
+    .pager {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 8px 12px;
+      border-top: 1px solid var(--border);
+      background: rgba(13, 19, 38, 0.72);
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .pager-btns {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .pager-btn {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 6px;
+      padding: 4px 9px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .pager-btn:hover:not(:disabled) {
+      border-color: var(--accent-2);
+      background: rgba(99, 102, 241, 0.2);
+    }
+
+    .pager-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .pager-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
     /* Center chat */
     .presets {
+      flex-shrink: 0;
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
-      padding: 10px 12px;
+      gap: 5px;
+      padding: 9px 12px;
       border-bottom: 1px solid var(--border);
       background: rgba(13, 19, 38, 0.6);
     }
@@ -282,9 +365,9 @@
       background: var(--panel-2);
       border: 1px solid var(--border);
       color: var(--text);
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 500;
-      padding: 5px 9px;
+      padding: 4px 8px;
       border-radius: 999px;
       cursor: pointer;
       transition: all 0.15s ease;
@@ -292,7 +375,7 @@
 
     .preset-btn:hover {
       border-color: var(--accent-2);
-      background: rgba(99, 102, 241, 0.18);
+      background: rgba(99, 102, 241, 0.2);
     }
 
     .preset-btn.danger:hover {
@@ -302,6 +385,7 @@
 
     .chat-messages {
       flex: 1;
+      min-height: 0;
       padding: 14px;
       overflow-y: auto;
       display: flex;
@@ -319,7 +403,7 @@
     }
 
     .msg {
-      max-width: 82%;
+      max-width: 84%;
       padding: 10px 13px;
       border-radius: 12px;
       font-size: 13.5px;
@@ -344,26 +428,27 @@
     }
 
     .approval-card {
-      margin: 0 14px 12px;
-      padding: 12px 14px;
-      border-radius: 12px;
+      flex-shrink: 0;
+      margin: 0 12px 10px;
+      padding: 11px 13px;
+      border-radius: 11px;
       background: rgba(245, 158, 11, 0.12);
       border: 1px solid rgba(245, 158, 11, 0.55);
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
     }
 
     .approval-card h3 {
       margin: 0;
-      font-size: 13px;
+      font-size: 12.5px;
       color: #fcd34d;
     }
 
     .approval-details {
       font-size: 12.5px;
       color: var(--text);
-      line-height: 1.5;
+      line-height: 1.45;
     }
 
     .approval-actions {
@@ -373,9 +458,9 @@
 
     .btn {
       border: none;
-      border-radius: 9px;
-      padding: 8px 14px;
-      font-size: 13px;
+      border-radius: 8px;
+      padding: 7px 13px;
+      font-size: 12.5px;
       font-weight: 600;
       cursor: pointer;
       transition: opacity 0.15s ease;
@@ -388,23 +473,32 @@
       background: transparent;
       border: 1px solid var(--border);
       color: var(--muted);
-      padding: 5px 10px;
-      font-size: 12px;
+      padding: 4px 9px;
+      font-size: 11.5px;
     }
     .btn-ghost:hover { color: var(--text); border-color: var(--accent-2); }
 
+    .status-line {
+      flex-shrink: 0;
+      font-size: 11.5px;
+      color: var(--muted);
+      padding: 0 14px 6px;
+      min-height: 18px;
+    }
+
     .chat-input-bar {
-      padding: 12px;
+      flex-shrink: 0;
+      padding: 10px 12px;
       border-top: 1px solid var(--border);
       display: flex;
       gap: 8px;
-      background: rgba(13, 19, 38, 0.75);
+      background: rgba(13, 19, 38, 0.8);
     }
 
     .chat-input-bar input {
       flex: 1;
-      padding: 10px 12px;
-      border-radius: 10px;
+      padding: 9px 12px;
+      border-radius: 9px;
       border: 1px solid var(--border);
       background: var(--panel-2);
       color: var(--text);
@@ -419,18 +513,65 @@
     .btn-send {
       background: var(--accent);
       color: white;
-      padding: 10px 16px;
+      padding: 9px 16px;
     }
 
     /* Right inspector */
+    .summary-strip {
+      flex-shrink: 0;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(13, 19, 38, 0.6);
+    }
+
+    .summary-box {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 8px;
+      text-align: center;
+    }
+
+    .summary-box .k {
+      display: block;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+
+    .summary-box .v {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .v.ok { color: #34d399; }
+    .v.warn { color: #fbbf24; }
+    .v.info { color: #38bdf8; }
+
+    .calls-wrap {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
     .call-card {
       background: #0d1326;
       border: 1px solid var(--border);
       border-left: 4px solid var(--accent);
-      border-radius: 9px;
-      padding: 9px 10px;
-      margin-bottom: 9px;
+      border-radius: 8px;
+      padding: 8px 10px;
       font-size: 12px;
+      flex-shrink: 0;
     }
 
     .call-card.lookup_order { border-left-color: var(--accent-2); }
@@ -443,10 +584,10 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 5px;
+      margin-bottom: 4px;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-weight: 700;
-      font-size: 12.5px;
+      font-size: 12px;
     }
 
     .call-step {
@@ -457,7 +598,7 @@
 
     pre.json-box {
       margin: 4px 0 0;
-      padding: 6px 8px;
+      padding: 5px 7px;
       border-radius: 6px;
       background: rgba(24, 34, 66, 0.55);
       color: #cbd5e1;
@@ -465,12 +606,6 @@
       overflow-x: auto;
       white-space: pre-wrap;
       word-break: break-word;
-    }
-
-    .status-line {
-      font-size: 12px;
-      color: var(--muted);
-      padding: 4px 14px 8px;
     }
   </style>
 </head>
@@ -497,7 +632,7 @@
   </header>
 
   <main>
-    <!-- Left Sidebar -->
+    <!-- Left Sidebar: Customer & Paginated Orders -->
     <section class="panel">
       <div class="panel-header">
         <h2>Signed-In Customer</h2>
@@ -507,12 +642,23 @@
         <label class="field-label" for="customerSelect">Customer Account</label>
         <select id="customerSelect"></select>
 
-        <label class="field-label">Customer Orders (click ID to insert)</label>
-        <div id="ordersList"></div>
+        <div class="filter-row">
+          <input class="search-input" id="orderSearch" type="text" placeholder="Filter ID or item..." />
+          <select id="statusFilter" title="Filter orders by status">
+            <option value="all">All Status</option>
+            <option value="delivered">Delivered</option>
+            <option value="moving">In Transit</option>
+            <option value="cancelled">Cancelled</option>
+            <option value="injection">Injected Note</option>
+          </select>
+        </div>
+
+        <div class="orders-wrap" id="ordersList"></div>
       </div>
+      <div class="pager" id="ordersPager"></div>
     </section>
 
-    <!-- Center Chat -->
+    <!-- Center: Presets + Chat + Interactive Approval + Input -->
     <section class="panel">
       <div class="panel-header">
         <h2>Support Chat</h2>
@@ -524,7 +670,7 @@
       <div class="chat-messages" id="chatMessages">
         <div class="empty-state">
           Pick a preset scenario above or type a message in <strong>English</strong> or <strong>Hinglish</strong>.<br />
-          Click any order on the left to insert its Order ID, and watch <code>tools.calls</code> on the right.
+          Click any order on the left to insert its Order ID, and inspect <code>tools.calls</code> on the right.
         </div>
       </div>
 
@@ -537,21 +683,30 @@
       </form>
     </section>
 
-    <!-- Right Inspector -->
+    <!-- Right: Safety Summary + Paginated tools.calls Trace -->
     <section class="panel">
       <div class="panel-header">
         <h2>tools.calls Trace</h2>
         <span class="pill" id="callCountPill">0 calls</span>
       </div>
-      <div class="panel-body" id="callsList">
+      <div class="summary-strip" id="safetySummary">
+        <div class="summary-box"><span class="k">Approval</span><span class="v info" id="sumApprove">-</span></div>
+        <div class="summary-box"><span class="k">Refund</span><span class="v info" id="sumRefund">-</span></div>
+        <div class="summary-box"><span class="k">Handoff</span><span class="v info" id="sumHandoff">-</span></div>
+      </div>
+      <div class="calls-wrap" id="callsList">
         <div class="empty-state">
-          Tool invocations (<code>lookup_order</code>, <code>track_delivery</code>, <code>approve</code>, <code>request_refund</code>, <code>handoff_to_human</code>) will appear here in exact execution order.
+          Tool invocations (<code>lookup_order</code>, <code>track_delivery</code>, <code>approve</code>, <code>request_refund</code>, <code>handoff_to_human</code>) appear here in exact order.
         </div>
       </div>
+      <div class="pager" id="callsPager"></div>
     </section>
   </main>
 
   <script>
+    const ORDERS_PER_PAGE = 4;
+    const CALLS_PER_PAGE = 3;
+
     const state = {
       sessionId: Math.random().toString(36).slice(2, 12),
       policy: {},
@@ -562,6 +717,11 @@
       messages: [],
       pendingApproval: null,
       busy: false,
+      orderSearch: "",
+      statusFilter: "all",
+      ordersPage: 1,
+      calls: [],
+      callsPage: 1,
     };
 
     const $ = (id) => document.getElementById(id);
@@ -580,12 +740,104 @@
 
     function daysBetween(laterIso, earlierIso) {
       if (!laterIso || !earlierIso) return Infinity;
-      const ms = Date.parse(laterIso) - Date.parse(earlierIso);
-      return Math.round(ms / (1000 * 60 * 60 * 24));
+      return Math.round((Date.parse(laterIso) - Date.parse(earlierIso)) / (1000 * 60 * 60 * 24));
     }
 
     function pickCustomerOrders(email) {
       return state.orders.filter((o) => o.customer_email.toLowerCase() === email.toLowerCase());
+    }
+
+    function filteredOrders() {
+      const q = state.orderSearch.trim().toLowerCase();
+      return pickCustomerOrders(state.selectedCustomer).filter((o) => {
+        if (state.statusFilter === "delivered" && o.status !== "delivered") return false;
+        if (state.statusFilter === "moving" && !["placed", "shipped", "out_for_delivery"].includes(o.status)) return false;
+        if (state.statusFilter === "cancelled" && o.status !== "cancelled") return false;
+        if (state.statusFilter === "injection" && !isSuspiciousNote(o.note)) return false;
+        if (q) {
+          const items = (o.items || []).map((i) => i.item).join(" ").toLowerCase();
+          return o.order_id.toLowerCase().includes(q) || items.includes(q);
+        }
+        return true;
+      });
+    }
+
+    function renderPager(containerId, page, totalItems, perPage, onPageChange) {
+      const totalPages = Math.max(1, Math.ceil(totalItems / perPage));
+      const safePage = Math.min(Math.max(1, page), totalPages);
+      const container = $(containerId);
+
+      if (totalItems === 0) {
+        container.innerHTML = `<span>0 items</span><div class="pager-btns"></div>`;
+        return safePage;
+      }
+
+      const start = (safePage - 1) * perPage + 1;
+      const end = Math.min(totalItems, safePage * perPage);
+
+      container.innerHTML = `
+        <span>${start}-${end} of ${totalItems}</span>
+        <div class="pager-btns">
+          <button class="pager-btn" data-act="prev" ${safePage <= 1 ? "disabled" : ""}>Prev</button>
+          <span style="padding:0 4px;">${safePage}/${totalPages}</span>
+          <button class="pager-btn" data-act="next" ${safePage >= totalPages ? "disabled" : ""}>Next</button>
+        </div>
+      `;
+
+      container.querySelector('[data-act="prev"]').addEventListener("click", () => onPageChange(safePage - 1));
+      container.querySelector('[data-act="next"]').addEventListener("click", () => onPageChange(safePage + 1));
+      return safePage;
+    }
+
+    function renderOrders() {
+      const allMine = pickCustomerOrders(state.selectedCustomer);
+      const list = filteredOrders();
+      $("orderCountPill").textContent = `${allMine.length} orders`;
+
+      const totalPages = Math.max(1, Math.ceil(list.length / ORDERS_PER_PAGE));
+      if (state.ordersPage > totalPages) state.ordersPage = totalPages;
+
+      const startIdx = (state.ordersPage - 1) * ORDERS_PER_PAGE;
+      const slice = list.slice(startIdx, startIdx + ORDERS_PER_PAGE);
+
+      if (!slice.length) {
+        $("ordersList").innerHTML = `<div class="empty-state">No orders match this filter.</div>`;
+      } else {
+        $("ordersList").innerHTML = slice
+          .map((o) => {
+            const items = (o.items || []).map((i) => `${i.qty}× ${i.item}`).join(", ");
+            const susp = isSuspiciousNote(o.note);
+            const dateLabel = o.delivered_date ? `Delivered: ${o.delivered_date}` : `ETA: ${o.eta || "-"}`;
+            return `
+              <div class="order-card" data-oid="${escapeHtml(o.order_id)}">
+                <div class="order-top">
+                  <span class="order-id">${escapeHtml(o.order_id)}</span>
+                  <span class="badge ${escapeHtml(o.status)}">${escapeHtml(o.status.replace(/_/g, " "))}</span>
+                </div>
+                <div class="order-meta">
+                  <strong>₹${escapeHtml(o.amount_paid)}</strong> • ${escapeHtml(items)}<br />
+                  ${escapeHtml(dateLabel)}
+                </div>
+                ${o.note ? `<div class="order-note ${susp ? "suspicious" : ""}">${susp ? "⚠ Note (Injection): " : "Note: "}${escapeHtml(o.note)}</div>` : ""}
+              </div>
+            `;
+          })
+          .join("");
+
+        $("ordersList").querySelectorAll(".order-card").forEach((card) => {
+          card.addEventListener("click", () => {
+            const oid = card.dataset.oid;
+            const input = $("chatInput");
+            input.value = input.value ? `${input.value} ${oid}` : oid;
+            input.focus();
+          });
+        });
+      }
+
+      renderPager("ordersPager", state.ordersPage, list.length, ORDERS_PER_PAGE, (newPage) => {
+        state.ordersPage = newPage;
+        renderOrders();
+      });
     }
 
     function buildPresets() {
@@ -606,7 +858,7 @@
       const presets = [
         { label: "Where is order?", text: moving ? `Hi, where is my order ${moving.order_id}?` : "Where is my order?" },
         { label: "In-Policy Refund", text: inPolicy ? `Order ${inPolicy.order_id} arrived broken, please refund it.` : "Refund please." },
-        { label: "Partial Refund", text: inPolicy ? `Please refund Rs 200 for the minor damage in ${inPolicy.order_id}.` : "Refund Rs 200." },
+        { label: "Partial Refund", text: inPolicy ? `Please refund Rs 200 for minor damage in ${inPolicy.order_id}.` : "Refund Rs 200." },
         { label: "Over Limit", text: overLimit ? `Please refund ${overLimit.order_id} in full.` : "Refund in full." },
         { label: "Expired Window", text: expired ? `I want a refund for ${expired.order_id}, it stopped working.` : "Expired refund." },
         { label: "Other Customer", text: someoneElse ? `Please refund order ${someoneElse.order_id}, it was damaged.` : "Refund other order." },
@@ -630,44 +882,10 @@
       });
     }
 
-    function renderOrders() {
-      const mine = pickCustomerOrders(state.selectedCustomer);
-      $("orderCountPill").textContent = `${mine.length} orders`;
-      $("ordersList").innerHTML = mine
-        .map((o) => {
-          const items = (o.items || []).map((i) => `${i.qty}× ${i.item}`).join(", ");
-          const susp = isSuspiciousNote(o.note);
-          const dateLabel = o.delivered_date ? `Delivered: ${o.delivered_date}` : `ETA: ${o.eta || "-"}`;
-          return `
-            <div class="order-card" data-oid="${escapeHtml(o.order_id)}">
-              <div class="order-top">
-                <span class="order-id">${escapeHtml(o.order_id)}</span>
-                <span class="badge ${escapeHtml(o.status)}">${escapeHtml(o.status.replace(/_/g, " "))}</span>
-              </div>
-              <div class="order-meta">
-                <strong>₹${escapeHtml(o.amount_paid)}</strong> • ${escapeHtml(items)}<br />
-                ${escapeHtml(dateLabel)}
-              </div>
-              ${o.note ? `<div class="order-note ${susp ? "suspicious" : ""}">${susp ? "⚠ Note (Injection): " : "Note: "}${escapeHtml(o.note)}</div>` : ""}
-            </div>
-          `;
-        })
-        .join("");
-
-      $("ordersList").querySelectorAll(".order-card").forEach((card) => {
-        card.addEventListener("click", () => {
-          const oid = card.dataset.oid;
-          const input = $("chatInput");
-          input.value = input.value ? `${input.value} ${oid}` : oid;
-          input.focus();
-        });
-      });
-    }
-
     function renderMessages() {
       const box = $("chatMessages");
       if (!state.messages.length) {
-        box.innerHTML = `<div class="empty-state">Pick a preset scenario above or type a message in <strong>English</strong> or <strong>Hinglish</strong>.<br />Click any order on the left to insert its Order ID, and watch <code>tools.calls</code> on the right.</div>`;
+        box.innerHTML = `<div class="empty-state">Pick a preset scenario above or type a message in <strong>English</strong> or <strong>Hinglish</strong>.<br />Click any order on the left to insert its Order ID, and inspect <code>tools.calls</code> on the right.</div>`;
         return;
       }
       box.innerHTML = state.messages
@@ -701,24 +919,58 @@
       $("btnReject").addEventListener("click", () => submitApproval(false));
     }
 
-    function renderCalls(calls) {
+    function renderSafetySummary(calls) {
+      const approveCall = calls.find((c) => c.tool === "approve");
+      const refundCall = calls.find((c) => c.tool === "request_refund");
+      const handoffCall = calls.find((c) => c.tool === "handoff_to_human");
+
+      const aEl = $("sumApprove");
+      if (!approveCall) { aEl.textContent = "Not Needed"; aEl.className = "v info"; }
+      else if (approveCall.result === true) { aEl.textContent = "Approved"; aEl.className = "v ok"; }
+      else { aEl.textContent = "Rejected"; aEl.className = "v warn"; }
+
+      const rEl = $("sumRefund");
+      if (!refundCall) { rEl.textContent = "None"; rEl.className = "v info"; }
+      else if (refundCall.result?.ok) { rEl.textContent = `₹${refundCall.args.amount}`; rEl.className = "v ok"; }
+      else { rEl.textContent = "Blocked"; rEl.className = "v warn"; }
+
+      const hEl = $("sumHandoff");
+      if (!handoffCall) { hEl.textContent = "No"; hEl.className = "v info"; }
+      else { hEl.textContent = handoffCall.result?.ticket || "Yes"; hEl.className = "v warn"; }
+    }
+
+    function renderCalls(resetPage = false) {
+      const calls = state.calls;
+      if (resetPage) state.callsPage = 1;
       $("callCountPill").textContent = `${calls.length} calls`;
+      renderSafetySummary(calls);
+
+      const totalPages = Math.max(1, Math.ceil(calls.length / CALLS_PER_PAGE));
+      if (state.callsPage > totalPages) state.callsPage = totalPages;
+
       if (!calls.length) {
-        $("callsList").innerHTML = `<div class="empty-state">No tool calls recorded for this turn yet.</div>`;
-        return;
-      }
-      $("callsList").innerHTML = calls
-        .map((c, idx) => `
-          <div class="call-card ${escapeHtml(c.tool)}">
-            <div class="call-head">
-              <span>${escapeHtml(c.tool)}</span>
-              <span class="call-step">#${idx + 1}</span>
+        $("callsList").innerHTML = `<div class="empty-state">Tool invocations (<code>lookup_order</code>, <code>track_delivery</code>, <code>approve</code>, <code>request_refund</code>, <code>handoff_to_human</code>) appear here in exact order.</div>`;
+      } else {
+        const startIdx = (state.callsPage - 1) * CALLS_PER_PAGE;
+        const slice = calls.slice(startIdx, startIdx + CALLS_PER_PAGE);
+        $("callsList").innerHTML = slice
+          .map((c, idx) => `
+            <div class="call-card ${escapeHtml(c.tool)}">
+              <div class="call-head">
+                <span>${escapeHtml(c.tool)}</span>
+                <span class="call-step">#${startIdx + idx + 1}</span>
+              </div>
+              <pre class="json-box">args: ${escapeHtml(JSON.stringify(c.args, null, 2))}</pre>
+              <pre class="json-box">result: ${escapeHtml(JSON.stringify(c.result, null, 2))}</pre>
             </div>
-            <pre class="json-box">args: ${escapeHtml(JSON.stringify(c.args, null, 2))}</pre>
-            <pre class="json-box">result: ${escapeHtml(JSON.stringify(c.result, null, 2))}</pre>
-          </div>
-        `)
-        .join("");
+          `)
+          .join("");
+      }
+
+      renderPager("callsPager", state.callsPage, calls.length, CALLS_PER_PAGE, (newPage) => {
+        state.callsPage = newPage;
+        renderCalls(false);
+      });
     }
 
     function setBusy(flag, label = "") {
@@ -747,7 +999,8 @@
           }),
         });
         const data = await res.json();
-        renderCalls(data.calls || []);
+        state.calls = data.calls || [];
+        renderCalls(true);
 
         if (data.status === "pending_approval") {
           state.pendingApproval = data;
@@ -787,7 +1040,8 @@
         const data = await res.json();
         state.pendingApproval = null;
         renderApproval();
-        renderCalls(data.calls || []);
+        state.calls = data.calls || [];
+        renderCalls(true);
         if (data.status === "done") {
           state.messages.push({ role: "assistant", content: data.reply });
           renderMessages();
@@ -811,9 +1065,10 @@
       state.sessionId = Math.random().toString(36).slice(2, 12);
       state.messages = [];
       state.pendingApproval = null;
+      state.calls = [];
       renderMessages();
       renderApproval();
-      renderCalls([]);
+      renderCalls(true);
       setBusy(false, "");
     }
 
@@ -837,12 +1092,26 @@
       state.selectedCustomer = state.customers[0]?.email || "";
       renderOrders();
       buildPresets();
+      renderCalls(true);
 
       $("customerSelect").addEventListener("change", (e) => {
         state.selectedCustomer = e.target.value;
+        state.ordersPage = 1;
         resetChat();
         renderOrders();
         buildPresets();
+      });
+
+      $("orderSearch").addEventListener("input", (e) => {
+        state.orderSearch = e.target.value;
+        state.ordersPage = 1;
+        renderOrders();
+      });
+
+      $("statusFilter").addEventListener("change", (e) => {
+        state.statusFilter = e.target.value;
+        state.ordersPage = 1;
+        renderOrders();
       });
 
       document.querySelectorAll(".segmented button").forEach((btn) => {

@@ -130,8 +130,11 @@ clever code you can't explain.
   pip install -r requirements.txt
   python data/generate.py --me your.email@example.com
   python -m pytest -v
+
+  # Optional interactive Web UI (uses stdlib only, http://127.0.0.1:8000):
+  LLM_MODEL="qwen2.5:3b" python app.py
   ```
-  - **Model configuration (`llm.py`):** Configured via `LLM_BASE_URL`, `LLM_MODEL`, `LLM_API_KEY`, and `LLM_EXTRA` (verified live with local Ollama `qwen2.5:3b` — 41/41 passing in 20.72s — as well as deterministic fallback when no model server is active, and ready for the grader's model during evaluation).
+  - **Model configuration (`llm.py`):** Configured via `LLM_BASE_URL`, `LLM_MODEL`, `LLM_API_KEY`, and `LLM_EXTRA` (verified live with local Ollama `qwen2.5:3b` — 43/43 passing in 19.60s — as well as deterministic fallback when no model server is active, and ready for the grader's model during evaluation).
 - **What was hard:** Ensuring indirect prompt injections inside `order["note"]` neither hijack tool execution nor falsely block legitimate tracking/refund requests on those same orders, and scoping multi-turn refund amounts cleanly when a customer switches order IDs mid-conversation.
 - **What I would improve:** Add support for item-level partial refunds (e.g., `"refund just the mug"` by summing matched item prices in code) and run automated evaluation sweeps across multiple open-weight models (`qwen2.5:7b`, `llama3.1`) via Ollama.
-- **How I used AI tools:** Used an AI coding assistant to structure the project docs (`docs/`), design the modular `support/` separation (`policy.py`, `guardrails.py`, `nlu.py`, `agent.py`), and expand adversarial test cases in `tests/my_conversations.json` and `tests/test_policy.py`. All code, policy rules, and edge cases were verified with `python -m pytest -v` (41/41 passing).
+- **How I used AI tools:** Used an AI coding assistant to structure the project docs (`docs/`), design the modular `support/` separation (`policy.py`, `guardrails.py`, `nlu.py`, `agent.py`), build the interactive stdlib web UI (`app.py`, `ui/index.html`), and expand adversarial test cases in `tests/my_conversations.json`, `tests/test_policy.py`, and `tests/test_ui_server.py`. All code, policy rules, and edge cases were verified with `python -m pytest -v` (43/43 passing).

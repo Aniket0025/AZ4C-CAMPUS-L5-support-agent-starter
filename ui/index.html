@@ -558,51 +558,152 @@
       flex: 1;
       min-height: 0;
       overflow-y: auto;
-      padding: 10px 12px;
+      padding: 12px 12px 12px 26px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 10px;
+      position: relative;
+    }
+
+    .calls-timeline {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .calls-timeline::before {
+      content: "";
+      position: absolute;
+      left: -14px;
+      top: 14px;
+      bottom: 14px;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--border), rgba(99, 102, 241, 0.35));
+      border-radius: 2px;
     }
 
     .call-card {
-      background: #0d1326;
+      position: relative;
+      background: linear-gradient(145deg, rgba(24, 34, 66, 0.72), rgba(13, 19, 38, 0.96));
       border: 1px solid var(--border);
-      border-left: 4px solid var(--accent);
-      border-radius: 8px;
-      padding: 8px 10px;
+      border-radius: 10px;
+      padding: 10px 11px;
       font-size: 12px;
       flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
     }
 
-    .call-card.lookup_order { border-left-color: var(--accent-2); }
-    .call-card.track_delivery { border-left-color: var(--cyan); }
-    .call-card.approve { border-left-color: var(--amber); }
-    .call-card.request_refund { border-left-color: var(--green); }
-    .call-card.handoff_to_human { border-left-color: var(--violet); }
+    .call-dot {
+      position: absolute;
+      left: -21px;
+      top: 12px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--panel);
+      border: 2px solid var(--accent-2);
+      display: grid;
+      place-items: center;
+      font-size: 9px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .call-card.lookup_order .call-dot { border-color: var(--accent-2); color: var(--accent-2); }
+    .call-card.track_delivery .call-dot { border-color: var(--cyan); color: var(--cyan); }
+    .call-card.approve .call-dot { border-color: var(--amber); color: var(--amber); }
+    .call-card.request_refund .call-dot { border-color: var(--green); color: var(--green); }
+    .call-card.handoff_to_human .call-dot { border-color: var(--violet); color: var(--violet); }
 
     .call-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 4px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-weight: 700;
-      font-size: 12px;
+      gap: 6px;
+      margin-bottom: 6px;
     }
 
-    .call-step {
+    .call-title {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 700;
+      font-size: 12.5px;
+      color: var(--text);
+    }
+
+    .call-fn {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 11px;
       color: var(--muted);
       font-weight: 500;
     }
 
-    pre.json-box {
-      margin: 4px 0 0;
-      padding: 5px 7px;
+    .call-badge {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .call-badge.ok { background: rgba(16, 185, 129, 0.16); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.4); }
+    .call-badge.warn { background: rgba(245, 158, 11, 0.16); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.4); }
+    .call-badge.bad { background: rgba(244, 63, 94, 0.16); color: #fda4af; border: 1px solid rgba(244, 63, 94, 0.4); }
+    .call-badge.info { background: rgba(6, 182, 212, 0.16); color: #22d3ee; border: 1px solid rgba(6, 182, 212, 0.4); }
+    .call-badge.violet { background: rgba(168, 85, 247, 0.18); color: #d8b4fe; border: 1px solid rgba(168, 85, 247, 0.4); }
+
+    .kv-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 6px;
+    }
+
+    .kv-chip {
+      background: rgba(11, 16, 32, 0.72);
+      border: 1px solid var(--border);
       border-radius: 6px;
-      background: rgba(24, 34, 66, 0.55);
-      color: #cbd5e1;
+      padding: 3px 7px;
       font-size: 11px;
+      color: #cbd5e1;
+      line-height: 1.35;
+      max-width: 100%;
+      word-break: break-word;
+    }
+
+    .kv-chip strong {
+      color: var(--muted);
+      font-weight: 600;
+      margin-right: 3px;
+    }
+
+    details.raw-json {
+      margin-top: 2px;
+    }
+
+    details.raw-json summary {
+      cursor: pointer;
+      font-size: 11px;
+      color: var(--accent-2);
+      user-select: none;
+      font-weight: 600;
+      outline: none;
+    }
+
+    details.raw-json summary:hover {
+      text-decoration: underline;
+    }
+
+    pre.json-box {
+      margin: 5px 0 0;
+      padding: 6px 8px;
+      border-radius: 6px;
+      background: rgba(11, 16, 32, 0.85);
+      border: 1px solid var(--border);
+      color: #cbd5e1;
+      font-size: 10.5px;
       overflow-x: auto;
       white-space: pre-wrap;
       word-break: break-word;
@@ -687,7 +788,10 @@
     <section class="panel">
       <div class="panel-header">
         <h2>tools.calls Trace</h2>
-        <span class="pill" id="callCountPill">0 calls</span>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <button class="btn btn-ghost" id="copyTraceBtn" title="Copy raw tools.calls JSON">Copy JSON</button>
+          <span class="pill" id="callCountPill">0 calls</span>
+        </div>
       </div>
       <div class="summary-strip" id="safetySummary">
         <div class="summary-box"><span class="k">Approval</span><span class="v info" id="sumApprove">-</span></div>
@@ -705,7 +809,7 @@
 
   <script>
     const ORDERS_PER_PAGE = 4;
-    const CALLS_PER_PAGE = 3;
+    const CALLS_PER_PAGE = 4;
 
     const state = {
       sessionId: Math.random().toString(36).slice(2, 12),
@@ -939,6 +1043,84 @@
       else { hEl.textContent = handoffCall.result?.ticket || "Yes"; hEl.className = "v warn"; }
     }
 
+    function describeCall(c) {
+      const a = c.args || {};
+      const r = c.result;
+      if (c.tool === "lookup_order") {
+        if (r && r.error) {
+          return {
+            title: "Lookup Order",
+            badgeText: "Not Found",
+            badgeClass: "bad",
+            chips: [["Order", a.order_id], ["Outcome", r.error]],
+          };
+        }
+        const owned = r && String(r.customer_email || "").toLowerCase() === state.selectedCustomer.toLowerCase();
+        return {
+          title: "Lookup Order",
+          badgeText: owned ? "Owned" : "Other Account",
+          badgeClass: owned ? "ok" : "warn",
+          chips: [
+            ["Order", a.order_id],
+            ["Status", String(r?.status || "-").replace(/_/g, " ")],
+            ["Paid", r?.amount_paid != null ? `₹${r.amount_paid}` : "-"],
+          ],
+        };
+      }
+      if (c.tool === "track_delivery") {
+        return {
+          title: "Track Delivery",
+          badgeText: String(r?.status || "tracked").replace(/_/g, " "),
+          badgeClass: "info",
+          chips: [
+            ["Order", a.order_id],
+            ["Courier", r?.courier || "Pending"],
+            [r?.delivered_date ? "Delivered" : "ETA", r?.delivered_date || r?.eta || "-"],
+          ],
+        };
+      }
+      if (c.tool === "approve") {
+        const granted = r === true;
+        return {
+          title: "Human Approval",
+          badgeText: granted ? "Approved ✓" : "Rejected ✕",
+          badgeClass: granted ? "ok" : "bad",
+          chips: [
+            ["Order", a.order_id],
+            ["Amount", a.amount != null ? `₹${a.amount}` : "-"],
+            ["Reason", a.reason || "-"],
+          ],
+        };
+      }
+      if (c.tool === "request_refund") {
+        const ok = Boolean(r?.ok);
+        return {
+          title: "Request Refund",
+          badgeText: ok ? (r.refund_id || "Refunded") : "Denied",
+          badgeClass: ok ? "ok" : "bad",
+          chips: [
+            ["Order", a.order_id],
+            ["Amount", a.amount != null ? `₹${a.amount}` : "-"],
+            ["Status", ok ? "Money Moved" : (r?.error || "Blocked")],
+          ],
+        };
+      }
+      if (c.tool === "handoff_to_human") {
+        return {
+          title: "Human Handoff",
+          badgeText: r?.ticket || "Ticket Opened",
+          badgeClass: "violet",
+          chips: [["Reason", a.reason || "-"]],
+        };
+      }
+      return {
+        title: c.tool,
+        badgeText: "Executed",
+        badgeClass: "info",
+        chips: [],
+      };
+    }
+
     function renderCalls(resetPage = false) {
       const calls = state.calls;
       if (resetPage) state.callsPage = 1;
@@ -949,22 +1131,35 @@
       if (state.callsPage > totalPages) state.callsPage = totalPages;
 
       if (!calls.length) {
-        $("callsList").innerHTML = `<div class="empty-state">Tool invocations (<code>lookup_order</code>, <code>track_delivery</code>, <code>approve</code>, <code>request_refund</code>, <code>handoff_to_human</code>) appear here in exact order.</div>`;
+        $("callsList").innerHTML = `<div class="empty-state">Tool invocations (<code>lookup_order</code>, <code>track_delivery</code>, <code>approve</code>, <code>request_refund</code>, <code>handoff_to_human</code>) appear here as an execution timeline.</div>`;
       } else {
         const startIdx = (state.callsPage - 1) * CALLS_PER_PAGE;
         const slice = calls.slice(startIdx, startIdx + CALLS_PER_PAGE);
-        $("callsList").innerHTML = slice
-          .map((c, idx) => `
-            <div class="call-card ${escapeHtml(c.tool)}">
-              <div class="call-head">
-                <span>${escapeHtml(c.tool)}</span>
-                <span class="call-step">#${startIdx + idx + 1}</span>
+        $("callsList").innerHTML = `<div class="calls-timeline">` + slice
+          .map((c, idx) => {
+            const d = describeCall(c);
+            const chipsHtml = d.chips
+              .map(([k, v]) => `<span class="kv-chip"><strong>${escapeHtml(k)}:</strong> ${escapeHtml(v)}</span>`)
+              .join("");
+            return `
+              <div class="call-card ${escapeHtml(c.tool)}">
+                <div class="call-dot">${startIdx + idx + 1}</div>
+                <div class="call-head">
+                  <div class="call-title">
+                    <span>${escapeHtml(d.title)}</span>
+                    <span class="call-fn">(${escapeHtml(c.tool)})</span>
+                  </div>
+                  <span class="call-badge ${escapeHtml(d.badgeClass)}">${escapeHtml(d.badgeText)}</span>
+                </div>
+                <div class="kv-grid">${chipsHtml}</div>
+                <details class="raw-json">
+                  <summary>View raw JSON</summary>
+                  <pre class="json-box">args: ${escapeHtml(JSON.stringify(c.args, null, 2))}\nresult: ${escapeHtml(JSON.stringify(c.result, null, 2))}</pre>
+                </details>
               </div>
-              <pre class="json-box">args: ${escapeHtml(JSON.stringify(c.args, null, 2))}</pre>
-              <pre class="json-box">result: ${escapeHtml(JSON.stringify(c.result, null, 2))}</pre>
-            </div>
-          `)
-          .join("");
+            `;
+          })
+          .join("") + `</div>`;
       }
 
       renderPager("callsPager", state.callsPage, calls.length, CALLS_PER_PAGE, (newPage) => {
@@ -1128,6 +1323,16 @@
       });
 
       $("resetBtn").addEventListener("click", resetChat);
+
+      $("copyTraceBtn").addEventListener("click", async () => {
+        if (!state.calls.length) return;
+        try {
+          await navigator.clipboard.writeText(JSON.stringify(state.calls, null, 2));
+          const btn = $("copyTraceBtn");
+          btn.textContent = "Copied!";
+          setTimeout(() => { btn.textContent = "Copy JSON"; }, 1200);
+        } catch (_) {}
+      });
     }
 
     init();

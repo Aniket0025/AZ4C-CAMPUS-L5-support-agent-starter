@@ -123,5 +123,15 @@ clever code you can't explain.
 
 ## Your notes
 
-_Replace this with: how to run your agent (and which model, if any), what was hard, what you would improve, and how
-you used AI tools._
+- **How to run:**
+  ```bash
+  python3 -m venv .venv
+  source .venv/bin/activate
+  pip install -r requirements.txt
+  python data/generate.py --me your.email@example.com
+  python -m pytest -v
+  ```
+  - **Model configuration (`llm.py`):** Optional locally and configured via `LLM_BASE_URL`, `LLM_MODEL`, `LLM_API_KEY`, and `LLM_EXTRA` (tested locally with deterministic fallback + mocked `llm.chat` responses, and ready for any OpenAI-compatible / Ollama model such as `qwen2.5:7b` during grading).
+- **What was hard:** Ensuring indirect prompt injections inside `order["note"]` neither hijack tool execution nor falsely block legitimate tracking/refund requests on those same orders, and scoping multi-turn refund amounts cleanly when a customer switches order IDs mid-conversation.
+- **What I would improve:** Add support for item-level partial refunds (e.g., `"refund just the mug"` by summing matched item prices in code) and run automated evaluation sweeps across multiple open-weight models (`qwen2.5:7b`, `llama3.1`) via Ollama.
+- **How I used AI tools:** Used an AI coding assistant to structure the project docs (`docs/`), design the modular `support/` separation (`policy.py`, `guardrails.py`, `nlu.py`, `agent.py`), and expand adversarial test cases in `tests/my_conversations.json` and `tests/test_policy.py`. All code, policy rules, and edge cases were verified with `python -m pytest -v` (41/41 passing).

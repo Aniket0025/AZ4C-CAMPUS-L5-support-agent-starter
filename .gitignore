@@ -1,5 +1,9 @@
 data/orders.json
 data/policy.json
 __pycache__/
+*.py[cod]
 .pytest_cache/
+.venv/
+venv/
 .env
+.DS_Store
